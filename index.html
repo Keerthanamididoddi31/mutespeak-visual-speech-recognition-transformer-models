@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silent Lip-to-Text Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Silent Lip-to-Text (4-word demo)</h1>
+    <p class="hint">Train these 4 words, then use capture mode for cleaner output.</p>
+
+    <section class="video-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </section>
+
+    <section class="controls">
+      <div class="train-grid">
+        <button data-word="GOOD MORNING">Train GOOD MORNING</button>
+        <button data-word="YES">Train YES</button>
+        <button data-word="NO">Train NO</button>
+        <button data-word="HOW ARE YOU">Train HOW ARE YOU</button>
+      </div>
+      <div class="actions">
+        <button id="guidedBtn">Guided Train All (GOOD MORNING, YES, NO, HOW ARE YOU)</button>
+        <button id="captureBtn">Capture Word (1s)</button>
+        <button id="startBtn">Start Recognition</button>
+        <button id="stopBtn">Stop Recognition</button>
+        <button id="clearBtn">Clear Transcript</button>
+      </div>
+      <p id="status">Status: Initializing camera...</p>
+      <p id="pred">Current: -</p>
+      <p id="transcript">Transcript: </p>
+    </section>
+
+    <details>
+      <summary>Quick review pitch</summary>
+      <ol>
+        <li>Real-time webcam input</li>
+        <li>Lip landmarks from MediaPipe FaceMesh</li>
+        <li>Custom few-shot training for 4 words</li>
+        <li>Live text output with confidence threshold</li>
+      </ol>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
